@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>進銷存與舊資料匯入｜示範作品</title><meta name="description" content="使用虛構資料展示五人團隊的庫存、舊資料匯入與財務核對。"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="wrap top"><span class="demo">示範作品，所有資料皆為虛構</span><p>ZØN 設計</p></header>
+<main class="wrap">
+<div class="intro"><h1>進銷存與舊資料匯入</h1><p>此示範呈現五人團隊如何管理庫存、匯入舊資料與核對帳務。</p></div>
+<div class="app">
+<aside class="sidebar"><div class="sidebar-inner">
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 10L16 4L28 10V23L16 29L4 23V10Z" stroke="currentColor" stroke-width="2.5"/><path d="M4 10L16 16L28 10M16 16V29" stroke="currentColor" stroke-width="2.5"/></svg><span>禾川日用品</span></div>
+<nav aria-label="系統功能">
+<a href="#inventory" aria-current="true">庫存管理</a>
+<a href="#import">舊資料匯入</a>
+<a href="#finance">財務帳務</a>
+<a href="#roles">使用者權限</a>
+</nav>
+<p class="sidebar-end">本頁操作只會改變目前畫面，重新整理後即恢復原狀。</p>
+</div></aside>
+<div class="mainapp">
+<div class="apptop"><span>禾川日用品（虛構公司）</span><span>示範期間 2026/12/01 至 2026/12/29</span></div>
+
+<section class="appsection" id="inventory">
+<div class="headrow"><div><h2>庫存管理</h2><p>主倉庫存依進貨和出貨紀錄計算。</p></div></div>
+<div class="summary">
+<div><span>目前庫存成本</span><strong>NT$ 19,550</strong></div>
+<div><span>目前庫存總數</span><strong>149<small>件</small></strong></div>
+<div><span>低於安全庫存</span><strong>2<small>項商品</small></strong></div>
+</div>
+<div class="filters">
+<div class="search"><label for="search">搜尋商品</label><input type="search" id="search" placeholder="輸入名稱或編號" autocomplete="off"></div>
+<div class="segments" role="group" aria-label="篩選庫存"><button class="btn" type="button" data-filter="all" aria-pressed="true">全部商品</button><button class="btn" type="button" data-filter="low" aria-pressed="false">低庫存</button></div>
+</div>
+<div class="tablebox"><table class="inventory"><thead><tr><th scope="col">商品編號</th><th scope="col">商品名稱</th><th scope="col" class="num">期初</th><th scope="col" class="num">進貨</th><th scope="col" class="num">出貨</th><th scope="col" class="num">目前庫存</th><th scope="col" class="num">安全庫存</th><th scope="col">狀態</th></tr></thead><tbody><tr data-low="false" data-search="HC-001 棉質擦拭布"><td data-label="商品編號"><code>HC-001</code></td><td data-label="商品名稱"><strong class="product">棉質擦拭布</strong></td><td data-label="期初" class="num">42</td><td data-label="進貨" class="num">30</td><td data-label="出貨" class="num">18</td><td data-label="目前庫存" class="num"><strong>54</strong></td><td data-label="安全庫存" class="num">10</td><td data-label="狀態"><span class="status ok">庫存正常</span></td></tr><tr data-low="true" data-search="HC-002 玻璃儲物罐"><td data-label="商品編號"><code>HC-002</code></td><td data-label="商品名稱"><strong class="product">玻璃儲物罐</strong></td><td data-label="期初" class="num">18</td><td data-label="進貨" class="num">12</td><td data-label="出貨" class="num">23</td><td data-label="目前庫存" class="num"><strong>7</strong></td><td data-label="安全庫存" class="num">12</td><td data-label="狀態"><span class="status warn">低於安全庫存</span></td></tr><tr data-low="false" data-search="HC-003 竹製晾衣架"><td data-label="商品編號"><code>HC-003</code></td><td data-label="商品名稱"><strong class="product">竹製晾衣架</strong></td><td data-label="期初" class="num">12</td><td data-label="進貨" class="num">6</td><td data-label="出貨" class="num">4</td><td data-label="目前庫存" class="num"><strong>14</strong></td><td data-label="安全庫存" class="num">8</td><td data-label="狀態"><span class="status ok">庫存正常</span></td></tr><tr data-low="true" data-search="HC-004 不鏽鋼餐盒"><td data-label="商品編號"><code>HC-004</code></td><td data-label="商品名稱"><strong class="product">不鏽鋼餐盒</strong></td><td data-label="期初" class="num">25</td><td data-label="進貨" class="num">0</td><td data-label="出貨" class="num">21</td><td data-label="目前庫存" class="num"><strong>4</strong></td><td data-label="安全庫存" class="num">10</td><td data-label="狀態"><span class="status warn">低於安全庫存</span></td></tr><tr data-low="false" data-search="HC-005 亞麻餐墊"><td data-label="商品編號"><code>HC-005</code></td><td data-label="商品名稱"><strong class="product">亞麻餐墊</strong></td><td data-label="期初" class="num">36</td><td data-label="進貨" class="num">18</td><td data-label="出貨" class="num">12</td><td data-label="目前庫存" class="num"><strong>42</strong></td><td data-label="安全庫存" class="num">10</td><td data-label="狀態"><span class="status ok">庫存正常</span></td></tr><tr data-low="false" data-search="HC-006 陶瓷馬克杯"><td data-label="商品編號"><code>HC-006</code></td><td data-label="商品名稱"><strong class="product">陶瓷馬克杯</strong></td><td data-label="期初" class="num">20</td><td data-label="進貨" class="num">15</td><td data-label="出貨" class="num">7</td><td data-label="目前庫存" class="num"><strong>28</strong></td><td data-label="安全庫存" class="num">10</td><td data-label="狀態"><span class="status ok">庫存正常</span></td></tr></tbody></table></div>
+<p class="empty" id="empty" hidden>找不到符合條件的商品。</p>
+<p class="note" id="filter-count" aria-live="polite">顯示 6 項商品。目前庫存＝期初＋進貨－出貨。</p>
+</section>
+
+<section class="appsection" id="import">
+<div class="headrow"><div><h2>舊資料匯入</h2><p>將舊 MSSQL 資料轉成新系統的欄位，檢查無誤後再匯入。</p></div></div>
+<ol class="steps">
+<li><b>擷取舊資料</b><span>唯讀備份，匯出商品資料</span></li>
+<li><b>對照欄位</b><span>統一編號與日期格式</span></li>
+<li><b>檢查並試匯入</b><span>有問題的資料先保留</span></li>
+<li><b>核對筆數與金額</b><span>確認後再正式切換</span></li>
+</ol>
+<div class="import-layout">
+<div><div class="previewhead"><h3>欄位對照</h3></div><div class="tablebox"><table class=""><thead><tr><th scope="col">舊資料欄位</th><th scope="col">新系統欄位</th><th scope="col">轉換方式</th></tr></thead><tbody><tr><td data-label="舊資料欄位"><code>Item_Code</code></td><td data-label="新系統欄位">商品編號</td><td data-label="轉換方式">補上 HC- 前綴</td></tr><tr><td data-label="舊資料欄位"><code>Item_Name</code></td><td data-label="新系統欄位">商品名稱</td><td data-label="轉換方式">清除前後空白</td></tr><tr><td data-label="舊資料欄位"><code>Opening_Qty</code></td><td data-label="新系統欄位">期初庫存</td><td data-label="轉換方式">轉為整數</td></tr><tr><td data-label="舊資料欄位"><code>Unit_Cost</code></td><td data-label="新系統欄位">單位成本</td><td data-label="轉換方式">轉為數字</td></tr><tr><td data-label="舊資料欄位"><code>Snapshot_Date</code></td><td data-label="新系統欄位">庫存基準日</td><td data-label="轉換方式">統一為 YYYY-MM-DD</td></tr></tbody></table></div></div>
+<div class="source"><h3>本次匯入批次</h3><p>此處以 8 筆虛構資料示範匯入。正式匯入時，所有庫存會採用同一基準日。</p>
+<dl><div><dt>來源格式</dt><dd>MSSQL 匯出資料</dd></div><div><dt>庫存基準日</dt><dd>2026/12/29</dd></div><div><dt>可匯入</dt><dd>6 筆</dd></div><div><dt>保留待查</dt><dd>2 筆</dd></div></dl>
+<a class="btn" href="fictional-legacy-inventory.csv" download>下載虛構原始資料</a>
+</div></div>
+<div class="previewhead"><h3>匯入前檢查</h3></div>
+<div class="tablebox"><table class="importtable"><thead><tr><th scope="col">舊編號</th><th scope="col">舊商品名稱</th><th scope="col" class="num">數量</th><th scope="col" class="num">單位成本</th><th scope="col">轉換後商品</th><th scope="col">檢查結果</th></tr></thead><tbody><tr><td data-label="舊編號"><code>001</code></td><td data-label="舊商品名稱">棉質擦拭布</td><td data-label="數量" class="num">54</td><td data-label="單位成本" class="num">85</td><td data-label="轉換後商品"><strong>棉質擦拭布</strong><span class="cellsub"><code>HC-001</code></span></td><td data-label="檢查結果"><span class="status ok">可匯入</span></td></tr><tr><td data-label="舊編號"><code>002</code></td><td data-label="舊商品名稱">「 玻璃儲物罐 」</td><td data-label="數量" class="num">7</td><td data-label="單位成本" class="num">160</td><td data-label="轉換後商品"><strong>玻璃儲物罐</strong><span class="cellsub"><code>HC-002</code></span></td><td data-label="檢查結果"><span class="status ok">已清除前後空白</span></td></tr><tr><td data-label="舊編號"><code>003</code></td><td data-label="舊商品名稱">竹製晾衣架</td><td data-label="數量" class="num">14</td><td data-label="單位成本" class="num">320</td><td data-label="轉換後商品"><strong>竹製晾衣架</strong><span class="cellsub"><code>HC-003</code></span></td><td data-label="檢查結果"><span class="status ok">可匯入</span></td></tr><tr><td data-label="舊編號"><code>004</code></td><td data-label="舊商品名稱">不鏽鋼餐盒</td><td data-label="數量" class="num">4</td><td data-label="單位成本" class="num">240</td><td data-label="轉換後商品"><strong>不鏽鋼餐盒</strong><span class="cellsub"><code>HC-004</code></span></td><td data-label="檢查結果"><span class="status ok">可匯入</span></td></tr><tr><td data-label="舊編號"><code>005</code></td><td data-label="舊商品名稱">亞麻餐墊</td><td data-label="數量" class="num">42</td><td data-label="單位成本" class="num">110</td><td data-label="轉換後商品"><strong>亞麻餐墊</strong><span class="cellsub"><code>HC-005</code></span></td><td data-label="檢查結果"><span class="status ok">可匯入</span></td></tr><tr><td data-label="舊編號"><code>006</code></td><td data-label="舊商品名稱">陶瓷馬克杯</td><td data-label="數量" class="num">28</td><td data-label="單位成本" class="num">135</td><td data-label="轉換後商品"><strong>陶瓷馬克杯</strong><span class="cellsub"><code>HC-006</code></span></td><td data-label="檢查結果"><span class="status ok">可匯入</span></td></tr><tr><td data-label="舊編號"><code>002</code></td><td data-label="舊商品名稱">玻璃儲物罐</td><td data-label="數量" class="num">7</td><td data-label="單位成本" class="num">160</td><td data-label="轉換後商品"><span class="muted">暫不匯入</span></td><td data-label="檢查結果"><span class="status warn">重複編號，保留待查</span></td></tr><tr><td data-label="舊編號"><code>（空白）</code></td><td data-label="舊商品名稱">清潔海綿</td><td data-label="數量" class="num">16</td><td data-label="單位成本" class="num">45</td><td data-label="轉換後商品"><span class="muted">暫不匯入</span></td><td data-label="檢查結果"><span class="status error">缺少編號，保留待查</span></td></tr></tbody></table></div>
+<div class="import-action"><p id="import-status" role="status" aria-live="polite">6 筆資料可匯入，2 筆異常資料不會寫入。正式切換前，需修正異常資料或確認排除。</p>
+<div class="actions"><button class="btn primary" type="button" id="run-import">試匯入 6 筆資料</button><button class="btn" type="button" id="reset-import" hidden>重設示範</button></div></div>
+</section>
+
+<section class="appsection" id="finance">
+<div class="headrow"><div><h2>財務帳務</h2><p>2026/12/29 虛構餘額，單位為新台幣。</p></div></div>
+<div class="finance">
+<div class="account"><div class="account-head"><h3>未收應收帳款</h3><strong>NT$ 22,080</strong></div>
+<div class="ledger-item"><span>示範客戶甲<small>原金額 18,600，已收 6,000</small></span><span>12,600</span></div>
+<div class="ledger-item"><span>示範客戶乙<small>尚未收款</small></span><span>9,480</span></div>
+<div class="ledger-item"><span>示範客戶丙<small>14,250 已全數收款</small></span><span>0</span></div>
+</div>
+<div class="account pay"><div class="account-head"><h3>未付應付帳款</h3><strong>NT$ 18,850</strong></div>
+<div class="ledger-item"><span>示範廠商甲<small>採購貨款</small></span><span>11,200</span></div>
+<div class="ledger-item"><span>示範廠商乙<small>採購貨款</small></span><span>7,650</span></div>
+</div></div>
+<div class="ledger"><h3>期末總帳餘額</h3><div class="tablebox"><table class="ledger-table"><thead><tr><th scope="col">會計科目</th><th scope="col" class="num">借方（NT$）</th><th scope="col" class="num">貸方（NT$）</th></tr></thead><tbody><tr><td data-label="會計科目">銀行存款</td><td data-label="借方（NT$）" class="num">86,420</td><td data-label="貸方（NT$）" class="num">0</td></tr><tr><td data-label="會計科目">庫存商品</td><td data-label="借方（NT$）" class="num">19,550</td><td data-label="貸方（NT$）" class="num">0</td></tr><tr><td data-label="會計科目">應收帳款</td><td data-label="借方（NT$）" class="num">22,080</td><td data-label="貸方（NT$）" class="num">0</td></tr><tr><td data-label="會計科目">應付帳款</td><td data-label="借方（NT$）" class="num">0</td><td data-label="貸方（NT$）" class="num">18,850</td></tr><tr><td data-label="會計科目">業主資本</td><td data-label="借方（NT$）" class="num">0</td><td data-label="貸方（NT$）" class="num">109,200</td></tr></tbody><tfoot><tr><td data-label="會計科目">合計</td><td class="num" data-label="借方（NT$）">128,050</td><td class="num" data-label="貸方（NT$）">128,050</td></tr></tfoot></table></div><p class="note">借方與貸方均為 NT$ 128,050。庫存商品、應收帳款與應付帳款，分別和上方明細合計一致。</p></div>
+</section>
+
+<section class="appsection" id="roles">
+<h2>五位使用者的權限</h2>
+<div style="height:16px"></div>
+<div class="tablebox"><table class=""><thead><tr><th scope="col">使用者</th><th scope="col">負責工作</th><th scope="col">財務權限</th></tr></thead><tbody><tr><td data-label="使用者">管理者</td><td data-label="負責工作">管理帳號與全部作業</td><td data-label="財務權限">可查看及修改</td></tr><tr><td data-label="使用者">採購人員</td><td data-label="負責工作">採購單與進貨</td><td data-label="財務權限">不可查看</td></tr><tr><td data-label="使用者">業務人員</td><td data-label="負責工作">客戶訂單與銷貨</td><td data-label="財務權限">不可查看</td></tr><tr><td data-label="使用者">倉管人員</td><td data-label="負責工作">入庫、出庫與盤點</td><td data-label="財務權限">不可查看</td></tr><tr><td data-label="使用者">會計人員</td><td data-label="負責工作">應收應付與會計總帳</td><td data-label="財務權限">可查看及修改</td></tr></tbody></table></div>
+</section>
+</div></div>
+</main>
+<footer class="wrap footer"><p>本頁為自行製作的示範作品，並非客戶委託案例。所有公司、商品、帳務與匯入資料均為虛構。</p><a class="btn" href="erp-overview.png">查看庫存展示圖</a></footer>
+<script src="demo.js" defer></script>
+</body></html>
