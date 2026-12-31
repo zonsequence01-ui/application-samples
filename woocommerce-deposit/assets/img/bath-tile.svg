@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="綠色壁磚與淺色地磚的材質細節">
+<rect width="1200" height="900" fill="#f5f0e3"/>
+<rect x="36" y="36" width="176" height="136" fill="#315d4b" stroke="#1b3c31" stroke-width="4"/>
+<rect x="226" y="36" width="176" height="136" fill="#527967" stroke="#1b3c31" stroke-width="4"/>
+<rect x="416" y="36" width="176" height="136" fill="#3d6b58" stroke="#1b3c31" stroke-width="4"/>
+<rect x="606" y="36" width="176" height="136" fill="#6d8b78" stroke="#1b3c31" stroke-width="4"/>
+<rect x="796" y="36" width="176" height="136" fill="#3f6a56" stroke="#1b3c31" stroke-width="4"/>
+<rect x="986" y="36" width="176" height="136" fill="#456e5c" stroke="#1b3c31" stroke-width="4"/>
+<rect x="36" y="186" width="176" height="136" fill="#315d4b" stroke="#1b3c31" stroke-width="4"/>
+<rect x="226" y="186" width="176" height="136" fill="#527967" stroke="#1b3c31" stroke-width="4"/>
+<rect x="416" y="186" width="176" height="136" fill="#3d6b58" stroke="#1b3c31" stroke-width="4"/>
+<rect x="606" y="186" width="176" height="136" fill="#6d8b78" stroke="#1b3c31" stroke-width="4"/>
+<rect x="796" y="186" width="176" height="136" fill="#3f6a56" stroke="#1b3c31" stroke-width="4"/>
+<rect x="986" y="186" width="176" height="136" fill="#456e5c" stroke="#1b3c31" stroke-width="4"/>
+<rect x="36" y="336" width="176" height="136" fill="#315d4b" stroke="#1b3c31" stroke-width="4"/>
+<rect x="226" y="336" width="176" height="136" fill="#527967" stroke="#1b3c31" stroke-width="4"/>
+<rect x="416" y="336" width="176" height="136" fill="#3d6b58" stroke="#1b3c31" stroke-width="4"/>
+<rect x="606" y="336" width="176" height="136" fill="#6d8b78" stroke="#1b3c31" stroke-width="4"/>
+<rect x="796" y="336" width="176" height="136" fill="#3f6a56" stroke="#1b3c31" stroke-width="4"/>
+<rect x="986" y="336" width="176" height="136" fill="#456e5c" stroke="#1b3c31" stroke-width="4"/>
+<rect y="560" width="1200" height="340" fill="#eae3d1"/>
+<g stroke="#b9b29d" stroke-width="3" fill="#f5f0e3">
+<rect x="20" y="590" width="220" height="130"/><rect x="250" y="590" width="220" height="130"/><rect x="480" y="590" width="220" height="130"/><rect x="710" y="590" width="220" height="130"/><rect x="940" y="590" width="220" height="130"/>
+<rect x="-80" y="730" width="220" height="130"/><rect x="150" y="730" width="220" height="130"/><rect x="380" y="730" width="220" height="130"/><rect x="610" y="730" width="220" height="130"/><rect x="840" y="730" width="220" height="130"/><rect x="1070" y="730" width="220" height="130"/>
+</g>
+
+</svg>

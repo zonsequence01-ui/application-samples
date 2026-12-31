@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>結帳｜Barrow &amp; Beam 示範商店</title>
+<meta name="description" content="示範作品｜虛構品牌。結帳頁示範，含台灣地址、發票選項與付款方式畫面，不會處理付款。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="demo-bar"><div class="wrap"><strong>示範作品｜虛構品牌</strong><span>價格僅供示意，不會收款</span></div></div>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="index.html" aria-label="Barrow and Beam 商品頁">
+   <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17 20 3l17 14v20H3Z" fill="currentColor"/><path d="M10 30V18l10-8 10 8v12h-7V21h-6v9Z" fill="var(--color-accent-light)"/></svg>
+   <span>BARROW<span class="amp">&amp;</span>BEAM</span>
+  </a>
+  <nav class="desktop-nav" aria-label="主要導覽">
+   <a href="index.html">浴室翻新</a>
+   <a href="index.html#details">方案內容</a>
+   <a href="index.html#faq">常見問題</a>
+  </nav>
+  <div class="header-actions">
+   <button class="cart-button" type="button" data-open-cart aria-haspopup="dialog">
+    購物車 <span class="cart-count" data-cart-count>0</span>
+   </button>
+  </div>
+ </div>
+</header>
+<main id="main" class="wrap checkout-layout">
+ <form id="checkout-form" novalidate>
+  <h1>結帳</h1>
+  <p class="lead" style="margin-top:.6rem;color:var(--color-text-secondary)">請填寫施工聯絡資料。這個示範不會送出資料，也不會收款。</p>
+
+  <section class="panel" style="margin-top:1.25rem" aria-labelledby="contact-title">
+   <h2 id="contact-title">聯絡資料</h2>
+   <div class="form-grid">
+    <div class="two">
+     <div class="field"><label for="name">姓名</label><input id="name" name="name" autocomplete="name" required></div>
+     <div class="field"><label for="phone">手機</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+    </div>
+    <div class="field"><label for="email">電子郵件</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+   </div>
+  </section>
+
+  <section class="panel" aria-labelledby="address-title">
+   <h2 id="address-title">施工地址</h2>
+   <div class="form-grid">
+    <div class="two">
+     <div class="field">
+      <label for="city">縣市</label>
+      <select id="city" name="city" required>
+       <option value="">請選擇</option>
+       <option>台北市</option><option>新北市</option><option>桃園市</option><option>台中市</option><option>台南市</option><option>高雄市</option>
+       <option>基隆市</option><option>新竹市</option><option>新竹縣</option><option>苗栗縣</option><option>彰化縣</option><option>南投縣</option>
+       <option>雲林縣</option><option>嘉義市</option><option>嘉義縣</option><option>屏東縣</option><option>宜蘭縣</option><option>花蓮縣</option>
+       <option>台東縣</option><option>澎湖縣</option><option>金門縣</option><option>連江縣</option>
+      </select>
+     </div>
+     <div class="field"><label for="district">鄉鎮市區</label><input id="district" name="district" autocomplete="address-level2" required></div>
+    </div>
+    <div class="two">
+     <div class="field"><label for="zip">郵遞區號</label><input id="zip" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="6" required></div>
+     <div class="field"><label for="street">地址</label><input id="street" name="street" autocomplete="street-address" required placeholder="路名、巷弄、號樓"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="panel" aria-labelledby="invoice-title">
+   <h2 id="invoice-title">發票</h2>
+   <div class="radio-list">
+    <label class="radio-row"><input type="radio" name="invoice" value="two" checked><span>二聯式發票<small>個人消費，不打統一編號</small></span></label>
+    <label class="radio-row"><input type="radio" name="invoice" value="three"><span>三聯式發票<small>需要統一編號與公司抬頭</small></span></label>
+    <label class="radio-row"><input type="radio" name="invoice" value="carrier"><span>載具<small>存到手機條碼或自然人憑證</small></span></label>
+   </div>
+   <div class="subfields" data-invoice-three hidden>
+    <div class="field"><label for="taxid">統一編號</label><input id="taxid" name="taxid" inputmode="numeric" maxlength="8"></div>
+    <div class="field"><label for="company">公司抬頭</label><input id="company" name="company"></div>
+   </div>
+   <div class="subfields" data-invoice-carrier hidden>
+    <div class="field"><label for="carrier">載具號碼</label><input id="carrier" name="carrier" placeholder="例如 /ABC1234"></div>
+   </div>
+  </section>
+
+  <section class="panel" aria-labelledby="pay-title">
+   <h2 id="pay-title">付款方式</h2>
+   <div class="radio-list">
+    <label class="radio-row"><input type="radio" name="method" value="card" checked><span>信用卡<small>畫面示意，不會輸入卡號</small></span></label>
+    <label class="radio-row"><input type="radio" name="method" value="atm"><span>ATM 轉帳<small>畫面示意，不會產生虛擬帳號</small></span></label>
+    <label class="radio-row"><input type="radio" name="method" value="linepay"><span>LINE Pay<small>畫面示意，不會導向付款</small></span></label>
+   </div>
+   <p class="hint">以上付款方式只做介面示範，按下送出後不會扣款。</p>
+  </section>
+
+  <section class="panel" aria-labelledby="note-title">
+   <h2 id="note-title">備註</h2>
+   <div class="field">
+    <label for="note">施工備註（選填）</label>
+    <textarea id="note" name="note" placeholder="例如希望的丈量時段"></textarea>
+   </div>
+  </section>
+ </form>
+
+ <aside class="panel order-card" aria-labelledby="order-title">
+  <h2 id="order-title">訂單內容</h2>
+  <div data-checkout-summary></div>
+  <div class="order-actions">
+   <button class="button" type="submit" form="checkout-form">送出示範訂單</button>
+   <a class="button button-ghost" href="index.html">回到商品頁</a>
+  </div>
+  <p class="hint">送出後會到訂單完成頁。資料只留在這個瀏覽器，不會傳到其他地方。</p>
+ </aside>
+</main>
+
+<footer class="site-footer">
+ <div class="wrap footer-inner">
+  <div>
+   <a class="brand" href="index.html" aria-label="Barrow and Beam">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17 20 3l17 14v20H3Z" fill="currentColor"/><path d="M10 30V18l10-8 10 8v12h-7V21h-6v9Z" fill="var(--color-accent-light)"/></svg>
+    <span>BARROW<span class="amp">&amp;</span>BEAM</span>
+   </a>
+   <p>示範作品｜虛構品牌。這個商店頁是靜態示範，表單不會送出，也不會處理付款。</p>
+  </div>
+  <div class="footer-meta">
+   <strong>Design &amp; build: ZØN</strong>
+   <p>示範地址：台北市大安區示範路 0 號</p>
+   <p>示範電話：02-0000-0000</p>
+  </div>
+ </div>
+</footer>
+
+<dialog class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+ <div class="drawer-inner">
+  <div class="drawer-head">
+   <h2 id="cart-title">購物車</h2>
+   <button class="icon-button" type="button" data-close-cart aria-label="關閉購物車">×</button>
+  </div>
+  <div class="drawer-body" data-cart-body></div>
+  <div class="drawer-foot" data-cart-foot></div>
+ </div>
+</dialog>
+<script src="assets/js/store.js" defer></script>
+</body>
+</html>
