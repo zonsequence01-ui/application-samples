@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant-TW" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>春日寵物美容客服問答示範</title>
+<meta name="description" content="春日寵物美容的客服問答與轉真人客服示範。示範作品｜虛構品牌，設計：ZØN。">
+<meta name="author" content="ZØN">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23173f38'/%3E%3Ccircle cx='20' cy='23' r='8' fill='%23f1d889'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="matcher.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="header">
+ <div class="brand">
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="currentColor"/><g fill="#f1d889"><ellipse cx="24" cy="29" rx="10" ry="8"/><ellipse cx="12" cy="20" rx="4.5" ry="6" transform="rotate(-25 12 20)"/><ellipse cx="20" cy="13" rx="4.5" ry="6"/><ellipse cx="30" cy="13" rx="4.5" ry="6" transform="rotate(12 30 13)"/><ellipse cx="37" cy="21" rx="4.5" ry="6" transform="rotate(30 37 21)"/></g></svg>
+  <div><h1>春日寵物美容客服</h1><p>示範作品｜虛構品牌，設計：ZØN</p></div>
+ </div>
+ <div class="header-actions"><p>所有資料僅保留在這個瀏覽器中</p><button type="button" id="reset" class="secondary">重設示範</button></div>
+</header>
+<nav class="mobile-nav" aria-label="頁面區塊"><a href="#chat-panel">顧客問答</a><a href="#faq-panel">常見問題</a><a href="#admin-panel">客服工單</a></nav>
+<main>
+ <section class="stats" aria-label="本次操作統計">
+  <div><span>本次提問</span><strong id="stat-total">0</strong></div>
+  <div><span>已回答</span><strong id="stat-answered">0</strong></div>
+  <div><span>轉真人客服</span><strong id="stat-handoff">0</strong></div>
+  <div><span>待處理工單</span><strong id="stat-pending">0</strong></div>
+  <div class="progress-wrap"><div class="progress" aria-hidden="true"><span id="progress"></span></div><p id="stat-note">尚未收到提問</p></div>
+ </section>
+ <div class="grid">
+  <section class="panel chat" id="chat-panel" aria-labelledby="chat-title">
+   <div class="panel-head"><div><h2 id="chat-title">顧客問答</h2><p>從店家的常見問題尋找答案</p></div><button type="button" class="secondary" id="human">轉真人客服</button></div>
+   <div class="messages" id="messages" role="log" aria-live="polite" aria-label="客服對話" tabindex="0"></div>
+   <div class="suggestions" id="suggestions" aria-label="試問這些問題"></div>
+   <div class="flow-tools" id="flow-tools" hidden><button type="button" id="fill-demo" class="text-btn">填入示範資料</button><button type="button" id="cancel-flow" class="text-btn">取消轉接</button></div>
+   <form id="chat-form" class="composer">
+    <label class="sr" for="chat-input" id="chat-label">輸入顧客問題</label>
+    <input id="chat-input" autocomplete="off" maxlength="300" placeholder="輸入問題，例如：附近可以停車嗎？">
+    <button type="submit" class="primary">送出</button>
+   </form>
+   <p class="error chat-error" id="chat-error" role="alert" hidden></p>
+  </section>
+  <section class="panel faq" id="faq-panel" aria-labelledby="faq-title">
+   <div class="panel-head"><div><h2 id="faq-title">常見問題資料庫</h2><p><span id="faq-count">0</span> 則問答，儲存後立即生效</p></div><button type="button" id="add-faq" class="secondary">新增問答</button></div>
+   <form id="faq-form" class="faq-editor" hidden>
+    <h3 id="editor-title">新增問答</h3>
+    <label for="faq-question">問題</label>
+    <input id="faq-question" maxlength="120" required placeholder="例如：有賣狗狗生日蛋糕嗎？">
+    <label for="faq-answer">回答</label>
+    <textarea id="faq-answer" maxlength="600" rows="4" required placeholder="輸入要回覆顧客的內容"></textarea>
+    <label for="faq-alt">其他問法（選填，每行一則）</label>
+    <textarea id="faq-alt" maxlength="300" rows="2" placeholder="例如：寵物蛋糕哪裡買"></textarea>
+    <div class="editor-actions"><button type="submit" class="primary">儲存問答</button><button type="button" id="cancel-edit" class="secondary">取消編輯</button></div>
+    <p id="faq-error" class="error" role="alert" hidden></p>
+   </form>
+   <div id="faq-browser" class="faq-browser">
+    <div class="search"><label class="sr" for="faq-search">搜尋常見問題</label><input id="faq-search" type="search" placeholder="搜尋常見問題"></div>
+    <div id="faq-list" class="faq-list"></div>
+   </div>
+  </section>
+  <section class="panel admin" id="admin-panel" aria-labelledby="admin-title">
+   <div class="panel-head"><div><h2 id="admin-title">客服工單</h2><p>由店內人員接手處理</p></div><span class="ticket-count" id="ticket-count">0 張</span></div>
+   <div id="tickets" class="tickets" aria-live="polite"></div>
+  </section>
+ </div>
+</main>
+<footer>示範作品｜虛構品牌 <span>設計：ZØN</span></footer>
+<div id="video-caption" hidden></div>
+<noscript><p>請啟用 JavaScript 以操作這個示範。</p></noscript>
+</body>
+</html>
