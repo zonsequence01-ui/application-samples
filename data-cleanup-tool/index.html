@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hant" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Excel／CSV 資料整理與網頁抓取｜禾安茶莊｜示範作品</title>
+<meta name="description" content="合併 Big5、UTF-8 的 CSV 與 Excel，統一日期和電話格式、找出重複客戶，並將公開列表網頁匯出成 Excel。示範作品｜虛構品牌，製作：ZØN。">
+<meta name="author" content="ZØN">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="preload" href="fonts/sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="cleaner.js" defer></script>
+<script src="page.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap"><span class="demo-label">示範作品｜虛構品牌</span><span class="credit">製作：ZØN</span></div></header>
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="title">
+<div>
+<p class="brand">禾安茶莊客戶資料整理工具</p>
+<h1><span>三份客戶名單</span><span>合併成一份 Excel</span></h1>
+<p class="lead">台北門市、台中網店與高雄門市的客戶名單，編碼和欄位各不相同。這個 Python 工具會合併名單、統一格式，並找出重複客戶。</p>
+<div class="actions"><a class="btn primary" href="#downloads">下載範例與整理結果</a><a class="btn" href="#try">試用 CSV 整理功能</a></div>
+</div>
+<div class="hero-sheet">
+<div class="sheet-head"><span>黃淑芬的台北門市資料</span></div>
+<table class="transform">
+<thead><tr><th scope="col">欄位</th><th scope="col">原始內容</th><th scope="col">整理後</th></tr></thead>
+<tbody>
+<tr><th scope="row">電話</th><td><span class="chunk">（０２）２３４５－</span><span class="chunk">６０３３</span></td><td>02-23456033</td></tr>
+<tr><th scope="row">日期</th><td>民國 115 年 1 月 12 日</td><td>2026-01-12</td></tr>
+<tr><th scope="row">縣市</th><td>（未分欄）</td><td>臺北市</td></tr>
+<tr><th scope="row">地址</th><td>臺北市中正區羅斯福路一段 7 號</td><td>中正區羅斯福路一段7號</td></tr>
+<tr><th scope="row">金額</th><td>2,450</td><td>2450</td></tr>
+</tbody>
+</table>
+<p class="note">高雄門市的「黃淑吩」使用相同電話，因此兩筆都留待人工確認。</p>
+</div>
+</section>
+
+<section class="block" id="preview" aria-labelledby="preview-title">
+<div class="section-head"><h2 id="preview-title">整理前後的客戶資料</h2>
+<p>30 筆資料合併後剩 24 位客戶。同一位客戶的消費會加總，合計 NT$28,820。</p></div>
+<div class="tabs" role="tablist" aria-label="資料預覽">
+<button type="button" role="tab" id="tab-before" aria-controls="before" aria-selected="true">整理前</button>
+<button type="button" role="tab" id="tab-after" aria-controls="after" aria-selected="false" tabindex="-1">整理後</button>
+<button type="button" role="tab" id="tab-review" aria-controls="review" aria-selected="false" tabindex="-1">重複確認（4 組）</button>
+</div>
+<div role="tabpanel" id="before" aria-labelledby="tab-before"><div class="table-wrap" tabindex="0" role="region" aria-label="整理前資料"><table class="data"><thead><tr><th scope="col">來源</th><th scope="col">姓名</th><th scope="col">電話</th><th scope="col">地址</th><th scope="col">日期</th><th scope="col" class="num">金額</th></tr></thead><tbody><tr><td>台北門市</td><td>林雅婷</td><td>0912-345-601</td><td>台北市大安區和平東路二段 118 號</td><td>115/01/05</td><td class="num">NT$1,280</td></tr><tr><td>台北門市</td><td>陳志明</td><td>0922 333 602</td><td>新北市板橋區文化路一段 56 號</td><td>115/01/08</td><td class="num">860</td></tr><tr><td>台北門市</td><td>黃淑芬</td><td>（０２）２３４５－６０３３</td><td>臺北市中正區羅斯福路一段 7 號</td><td>民國 115 年 1 月 12 日</td><td class="num">2,450</td></tr><tr><td>台北門市</td><td>王建宏先生</td><td>0933-444-604</td><td>台北市信義區松仁路 20 號</td><td>115/02/30</td><td class="num">640</td></tr><tr><td>台北門市</td><td>吳佩珊</td><td>0966-777-607</td><td>台北市內湖區成功路四段 12 號</td><td>115/01/25</td><td class="num">3,180</td></tr><tr><td>台中網路訂單</td><td>林雅婷</td><td>０９１２３４５６０１</td><td>臺北市大安區和平東路二段118號</td><td>2026-02-14</td><td class="num">640</td></tr><tr><td>台中網路訂單</td><td>陳志明</td><td>0922-333-603</td><td>新北市板橋區文化路一段56號</td><td>2026-02-01</td><td class="num">520</td></tr></tbody></table></div><p class="table-note">節錄台北門市（Big5）與台中網路訂單（UTF-8）的資料。<span class="scroll-hint">左右捲動可查看其餘欄位。</span></p></div>
+<div role="tabpanel" id="after" aria-labelledby="tab-after" hidden><div class="table-wrap" tabindex="0" role="region" aria-label="整理後資料"><table class="data"><thead><tr><th scope="col">客戶編號</th><th scope="col">姓名</th><th scope="col">電話</th><th scope="col">縣市</th><th scope="col">地址</th><th scope="col">來店日期</th><th scope="col" class="num">消費金額</th><th scope="col" class="num">合併筆數</th><th scope="col">待確認</th></tr></thead><tbody><tr><td>C0003</td><td>林雅婷</td><td>0912345601</td><td>臺北市</td><td>大安區和平東路二段118號</td><td>2026-02-20</td><td class="num">2,400</td><td class="num">3</td><td></td></tr><tr><td>C0021</td><td>黃淑芬</td><td>02-23456033</td><td>臺北市</td><td>中正區羅斯福路一段7號</td><td>2026-01-12</td><td class="num">2,450</td><td class="num">1</td><td></td></tr><tr><td>C0004</td><td>黃淑吩</td><td>02-23456033</td><td>臺北市</td><td>中正區羅斯福路一段7號</td><td>2026-02-04</td><td class="num">560</td><td class="num">1</td><td></td></tr><tr><td>C0022</td><td>王建宏</td><td>0933444604</td><td>臺北市</td><td>信義區松仁路20號</td><td>115/02/30</td><td class="num">640</td><td class="num">1</td><td class="warn">日期無法辨識：115/02/30</td></tr><tr><td>C0008</td><td>劉冠廷</td><td>0955666606</td><td>新北市</td><td>新店區北新路三段88號</td><td>2026-02-08</td><td class="num">1,370</td><td class="num">2</td><td></td></tr><tr><td>C0015</td><td>陳志明</td><td>0922333603</td><td>新北市</td><td>板橋區文化路一段56號</td><td>2026-02-01</td><td class="num">520</td><td class="num">1</td><td></td></tr><tr><td>C0020</td><td>陳志明</td><td>0922333602</td><td>新北市</td><td>板橋區文化路一段56號</td><td>2026-01-08</td><td class="num">860</td><td class="num">1</td><td></td></tr></tbody></table></div><p class="table-note">無法辨識的日期會保留原文，並標示「待確認」。林雅婷的三筆消費合併成一位客戶。</p></div>
+<div role="tabpanel" id="review" aria-labelledby="tab-review" hidden><div class="table-wrap" tabindex="0" role="region" aria-label="疑似重複資料"><table class="data"><thead><tr><th scope="col">客戶甲</th><th scope="col">電話甲</th><th scope="col">客戶乙</th><th scope="col">電話乙</th><th scope="col">疑似原因</th></tr></thead><tbody><tr><td>林雅婷</td><td>0912345601</td><td>周雅婷</td><td>0912345601</td><td class="warn">電話相同，姓名相近</td></tr><tr><td>黃淑吩</td><td>02-23456033</td><td>黃淑芬</td><td>02-23456033</td><td class="warn">電話相同，姓名相近</td></tr><tr><td>楊淑惠</td><td>0911234610</td><td>楊淑惠</td><td>0911234610</td><td class="warn">姓名與電話相同，但 Email 或地址不同</td></tr><tr><td>陳志明</td><td>0922333603</td><td>陳志明</td><td>0922333602</td><td class="warn">Email 相同，電話或姓名不同</td></tr></tbody></table></div><p class="table-note">姓名相近、電話只差一碼或地址不同時，不自動合併，由店家確認是否為同一人。</p></div>
+<div class="shots">
+<figure><a href="media/customers-before.png"><img src="media/customers-before.webp" width="1440" height="900" loading="lazy" alt="整理前的三份檔案，各分店的欄位名稱與電話、日期格式不同"></a><figcaption>原始檔案示意圖</figcaption></figure>
+<figure><a href="media/customers-after.png"><img src="media/customers-after.webp" width="1440" height="900" loading="lazy" alt="整理後的 Excel，包含統一格式的客戶資料與待確認提醒"></a><figcaption>匯出的 Excel 示意圖</figcaption></figure>
+</div>
+</section>
+
+<section class="block" id="pipeline" aria-labelledby="pipeline-title">
+<div class="section-head"><h2 id="pipeline-title">從讀取檔案到匯出 Excel</h2></div>
+<div class="pipeline">
+<ol class="flow-list">
+<li><strong>讀取檔案</strong><span>辨識 Big5、UTF-8 與 Excel，略過標題、空白列和合計列。</span></li>
+<li><strong>統一欄位與格式</strong><span>對照不同欄位名稱，轉換全形字元與民國日期。</span></li>
+<li><strong>合併與標記重複</strong><span>合併確定是同一人的客戶，疑似重複的留給人工確認。</span></li>
+<li><strong>匯出工作表</strong><span>輸出四個工作表，加上標題列、篩選與凍結窗格。</span></li>
+</ol>
+</div>
+<p class="table-note"><a href="media/pipeline.png">查看完整流程圖</a></p>
+</section>
+
+<section class="block" id="scraping" aria-labelledby="scraping-title">
+<div class="section-head"><h2 id="scraping-title">把公開的合作據點網頁存成 Excel</h2>
+<p>另一個指令會先讀取 robots.txt，再逐頁抓取列表。示範網站共有三頁，取得 9 個據點；禁止抓取的內部頁面沒有開啟，略過原因記在「抓取紀錄」中。每次請求至少間隔 1 秒，網站要求更長時會照做。</p></div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="抓取的合作據點"><table class="data"><thead><tr><th scope="col">店名</th><th scope="col">類別</th><th scope="col">縣市</th><th scope="col">地址</th><th scope="col">電話</th><th scope="col">營業時間</th><th scope="col" class="num">價格起</th></tr></thead><tbody><tr><td>禾安茶莊 永康店</td><td>直營門市</td><td>臺北市</td><td>大安區永康街32號</td><td>02-23457001</td><td>週一至週日 10:00–20:00</td><td class="num">280</td></tr><tr><td>禾安茶莊 板橋店</td><td>直營門市</td><td>新北市</td><td>板橋區府中路15號</td><td>02-23457002</td><td>週二至週日 11:00–19:30</td><td class="num">280</td></tr><tr><td>鹿野山房</td><td>合作據點</td><td>臺東縣</td><td>鹿野鄉中華路88號</td><td>089-345703</td><td>週四至週一 09:00–17:00</td><td class="num">450</td></tr><tr><td>禾安茶莊 台中店</td><td>直營門市</td><td>臺中市</td><td>西區美村路一段120號</td><td>04-23457704</td><td>週一至週日 10:30–20:30</td><td class="num">300</td></tr><tr><td>梅山青嵐茶園</td><td>合作據點</td><td>嘉義縣</td><td>梅山鄉太平村18號</td><td>05-2507705</td><td>週五至週日 09:00–16:00</td><td class="num">600</td></tr></tbody></table></div>
+<p class="table-note"><a class="inline-link" href="listing-site/index.html">開啟示範列表網站</a><a class="inline-link" href="output/listings-scraped.xlsx" download>下載抓取結果 Excel</a></p>
+</section>
+
+<section class="block" id="usage" aria-labelledby="usage-title">
+<div class="section-head"><h2 id="usage-title">在自己的電腦上執行</h2><p>需要 Python 3.10 以上。下載完整程式後，在 data-cleanup-tool 資料夾執行下列指令。</p></div>
+<div class="cli">
+<div class="cli-left">
+<h3>執行指令</h3>
+<pre tabindex="0"><code>pip install -r requirements.txt
+
+python -m data_cleanup merge input \
+  -o output/customers-cleaned.xlsx
+
+python -m data_cleanup scrape \
+  --local listing-site \
+  -o output/listings-scraped.xlsx</code></pre>
+</div>
+<div class="cli-left">
+<h3>執行結果</h3>
+<pre tabindex="0"><code>讀取 kaohsiung-store.xlsx：Excel，12 筆
+讀取 taichung-online.csv：CSV（UTF-8），9 筆
+讀取 taipei-store.csv：CSV（Big5），9 筆
+輸入 30 筆，整理後 24 位客戶
+自動合併 6 筆，疑似重複 4 組，待確認 5 位
+已輸出 output/customers-cleaned.xlsx</code></pre>
+</div>
+</div>
+</section>
+
+<section class="block" id="try" aria-labelledby="try-title">
+<div class="section-head"><h2 id="try-title">在瀏覽器試整理 CSV</h2><p>可修改範例或上傳 CSV，支援 UTF-8 與 Big5。最多 500 筆，資料不會上傳。</p></div>
+<div class="mini">
+<noscript><p>請開啟 JavaScript 以使用這項功能，或下載 Python 工具。</p></noscript>
+<form id="clean-form">
+<div class="mini-grid">
+<div>
+<label for="csv-text">CSV 內容</label>
+<textarea id="csv-text" spellcheck="false" aria-describedby="clean-status">客戶姓名,聯絡電話,電子信箱,通訊地址,消費日期,消費金額
+林雅婷,０９１２３４５６０１,Yating.Lin@example.com,台北市大安區和平東路二段 118 號,115/01/05,&quot;NT$1,280&quot;
+林雅婷小姐,+886 912 345 601,yating.lin@example.com,臺北市大安區和平東路二段118號,2026-02-14,640
+黃淑芬,（０２）２３４５－６０３３,,台北市中正區羅斯福路一段 7 號,民國 115 年 1 月 12 日,&quot;2,450&quot;
+黃淑吩,02 2345 6033,,臺北市中正區羅斯福路一段7號,115/02/04,560
+王建宏先生,0933-444-604,jianhong@example.com,台北市信義區松仁路 20 號,115/02/30,640</textarea>
+<div class="file-field"><label class="btn file-button" for="csv-files">選擇 CSV 檔案</label><input class="file-input" type="file" id="csv-files" accept=".csv,text/csv" multiple aria-describedby="file-info clean-status"><p id="file-info" class="table-note"></p></div>
+<div class="actions"><button class="btn" type="submit" id="clean-button">整理 CSV</button><button class="btn" type="button" id="reset-button">還原範例</button></div>
+</div>
+<div class="mini-out">
+<p id="clean-status" class="status" role="status" aria-live="polite"></p>
+<div id="clean-result"><p class="empty">按下「整理 CSV」，這裡會顯示整理後的資料。</p></div>
+</div>
+</div>
+</form>
+</div>
+</section>
+
+<section class="block" id="downloads" aria-labelledby="downloads-title">
+<div class="section-head"><h2 id="downloads-title">下載範例檔案</h2></div>
+<div class="download-grid">
+<div><h3>原始資料</h3><ul class="downloads">
+<li><strong>全部原始資料</strong><p>三份檔案的 ZIP 壓縮檔</p><a class="btn" href="sample-input.zip" download aria-label="下載全部原始資料">下載</a></li>
+<li><strong>台北門市 CSV</strong><p>Big5，9 筆</p><a class="btn" href="input/taipei-store.csv" download aria-label="下載台北門市 CSV">下載</a></li>
+<li><strong>台中網路訂單 CSV</strong><p>UTF-8，9 筆</p><a class="btn" href="input/taichung-online.csv" download aria-label="下載台中網路訂單 CSV">下載</a></li>
+<li><strong>高雄門市 Excel</strong><p>XLSX，12 筆</p><a class="btn" href="input/kaohsiung-store.xlsx" download aria-label="下載高雄門市 Excel">下載</a></li>
+</ul></div>
+<div><h3>整理結果與程式</h3><ul class="downloads">
+<li><strong>整理後客戶 Excel</strong><p>四個工作表，含重複確認與統計摘要</p><a class="btn" href="output/customers-cleaned.xlsx" download aria-label="下載整理後客戶 Excel">下載</a></li>
+<li><strong>合作據點 Excel</strong><p>9 個據點與抓取紀錄</p><a class="btn" href="output/listings-scraped.xlsx" download aria-label="下載合作據點 Excel">下載</a></li>
+<li><strong>完整 Python 程式</strong><p>包含範例資料與測試</p><a class="btn" href="source.zip" download aria-label="下載完整 Python 程式">下載</a></li>
+</ul></div>
+</div>
+</section>
+
+<section class="block" id="video-section" aria-labelledby="video-title">
+<div class="section-head"><h2 id="video-title">操作示範影片</h2></div>
+<video controls preload="metadata" playsinline poster="media/video-poster.png" width="1440" height="900" aria-label="資料整理與網頁抓取示範影片，無聲，含中文字幕">
+<source src="media/data-cleanup-tool-demo.mp4" type="video/mp4">
+<track kind="captions" srclang="zh-Hant" label="繁體中文" src="media/captions.vtt">
+您的瀏覽器無法播放這段影片。
+</video>
+</section>
+</main>
+<footer><div class="wrap"><span>示範作品｜虛構品牌。所有客戶、電話與店家資料皆為虛構。</span><span>製作：ZØN</span></div></footer>
+</body>
+</html>

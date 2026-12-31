@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /internal/
+Disallow: /application-samples/data-cleanup-tool/listing-site/internal/
+Crawl-delay: 1

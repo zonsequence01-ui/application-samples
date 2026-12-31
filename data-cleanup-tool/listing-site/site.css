@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ef;color:#28312b;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.75;line-break:strict}
+.bar{max-width:1000px;margin:auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;font-size:14px}
+header{background:#fff;border-bottom:1px solid #dcd8cc}
+.brand{font-family:"Noto Serif TC","Songti TC",serif;font-size:22px;font-weight:700;color:#6b3f2a;text-decoration:none}
+main{max-width:1000px;margin:auto;padding:40px 20px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:36px;line-height:1.35;margin:0}
+.intro{color:#565e56;margin:8px 0 28px}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{background:#fff;border:1px solid #dcd8cc;border-radius:6px;padding:22px}
+.category{margin:0;color:#6b3f2a;font-size:14px;font-weight:700}
+h2{font-size:21px;line-height:1.4;margin:4px 0 14px}
+dl{margin:0;display:grid;gap:6px}
+dl div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}
+dt{color:#565e56}dd{margin:0;overflow-wrap:anywhere}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+a{color:#234e70}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #8c887a;border-radius:4px;text-decoration:none;background:#fff}
+.extra{margin-top:24px;color:#565e56;font-size:15px}
+footer{max-width:1000px;margin:auto;padding:20px;border-top:1px solid #dcd8cc;color:#565e56;font-size:14px}
+@media(max-width:640px){.list{grid-template-columns:1fr}h1{font-size:29px}}
