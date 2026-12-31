@@ -1,0 +1,95 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": true,
+  "name": "月桃美甲大型選單（示範）",
+  "chatBarText": "月桃美甲選單",
+  "areas": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "線上預約",
+        "data": "action=booking_start",
+        "displayText": "我要線上預約",
+        "inputOption": "closeRichMenu"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 0,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "message",
+        "label": "服務價目",
+        "text": "服務價目"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "message",
+        "label": "最新優惠",
+        "text": "最新優惠"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "會員集點",
+        "data": "action=member_points",
+        "displayText": "查詢會員集點",
+        "inputOption": "closeRichMenu"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 843,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "店家位置",
+        "uri": "https://zonsequence01-ui.github.io/application-samples/line-booking-bot/?view=location"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "聯絡我們",
+        "data": "action=contact_staff",
+        "displayText": "我要聯絡店家",
+        "inputOption": "openKeyboard"
+      }
+    }
+  ]
+}
