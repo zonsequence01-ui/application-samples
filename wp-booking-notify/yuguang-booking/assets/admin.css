@@ -1,0 +1,78 @@
+/* 預約管理後台 */
+.ygbk-admin{--a-ink:#302823;--a-muted:#66584f;--a-line:#dcd3ca;--a-bg:#fff;--a-soft:#f6f1eb;--a-accent:#763d32;max-width:1440px;padding-right:20px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--a-ink)}
+.ygbk-admin-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:20px 0 22px}
+.ygbk-admin h1{margin:0;padding:0;font-size:28px;line-height:1.4;font-weight:700;color:var(--a-ink)}
+.ygbk-admin *, .ygbk-admin *::before,.ygbk-admin *::after{box-sizing:border-box}
+.ygbk-filters{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:16px;background:var(--a-bg);border:1px solid var(--a-line);border-radius:6px;margin-bottom:16px}
+.ygbk-filters label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;margin:0}
+.ygbk-filters .ygbk-search{flex:1 1 180px}
+.ygbk-admin .ygbk-filters input,.ygbk-admin .ygbk-filters select{min-height:40px;width:100%;font-size:14px;border-color:#8d7c70;border-radius:4px}
+.ygbk-filter-actions{display:flex;align-items:center;gap:10px;min-height:40px}
+.ygbk-admin .button{min-height:36px;display:inline-flex;align-items:center;justify-content:center;padding:5px 12px;border-radius:4px;font-size:14px;line-height:1.5;white-space:nowrap;text-shadow:none;box-shadow:none}
+.ygbk-admin .button-primary{background:var(--a-accent);border-color:var(--a-accent);color:#fff}
+.ygbk-admin .button-primary:hover{background:#5c2d25;border-color:#5c2d25;color:#fff}
+.ygbk-admin .ygbk-filter-actions .button{min-height:40px;padding-inline:20px}
+.ygbk-table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--a-line);border-radius:6px}
+.ygbk-admin .ygbk-table{border:0;margin:0;min-width:850px;font-size:15px}
+.ygbk-admin .ygbk-table th{background:var(--a-soft);color:var(--a-muted);font-weight:600;padding:12px 14px;font-size:14px;line-height:1.5}
+.ygbk-admin .ygbk-table td{padding:14px;vertical-align:middle;border-color:#e8e1d9;line-height:1.6;color:var(--a-ink)}
+.ygbk-admin .ygbk-table tr:last-child td{border-bottom:0}
+.ygbk-sub{display:block;color:var(--a-muted);font-size:14px;font-variant-numeric:tabular-nums}
+.ygbk-ref{font-weight:700;color:var(--a-accent)!important}
+.ygbk-nowrap{white-space:nowrap;font-variant-numeric:tabular-nums}
+.ygbk-status-form{display:flex;align-items:center;gap:8px;margin:0}
+.ygbk-admin .ygbk-status{min-height:36px;min-width:92px;font-size:14px;border-radius:4px;padding-top:4px;padding-bottom:4px}
+.ygbk-admin .ygbk-status-pending{background:#fff4d8;color:#74500b}
+.ygbk-admin .ygbk-status-confirmed{background:#e7f1e9;color:#245c38}
+.ygbk-admin .ygbk-status-completed{background:#edf0f2;color:#414b52}
+.ygbk-admin .ygbk-status-cancelled{background:#f5e8e5;color:#8a3429}
+.ygbk-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;color:var(--a-muted);font-size:14px}
+.ygbk-admin .ygbk-empty{text-align:center;padding:40px}
+.ygbk-admin-credit{font-size:14px;color:var(--a-muted);margin-top:28px}
+.ygbk-settings{display:block}
+.ygbk-settings>form{max-width:1100px;background:#fff;border:1px solid var(--a-line);border-radius:6px;padding:8px 28px 8px}
+.ygbk-settings>form>h2{font-size:20px;line-height:1.4;margin:24px 0 12px;padding:0;font-weight:700}
+.ygbk-settings>form>h2:not(:first-of-type){border-top:1px solid var(--a-line);padding-top:24px;margin-top:28px}
+.ygbk-settings .form-table{width:100%;margin:0}
+.ygbk-settings .form-table th{width:220px;padding:14px 20px 14px 0;font-size:15px;font-weight:600;color:var(--a-ink);vertical-align:top}
+.ygbk-settings .form-table td{padding:12px 0}
+.ygbk-settings .form-table input[type=text],.ygbk-settings .form-table input[type=email],.ygbk-settings .form-table input[type=password],.ygbk-settings .form-table input[type=number],.ygbk-settings textarea{min-height:40px;font-size:15px;border-color:#8d7c70;border-radius:4px}
+.ygbk-settings textarea{width:100%;max-width:650px;line-height:1.6;padding:8px 10px}
+.ygbk-settings .description{font-size:14px;color:var(--a-muted);line-height:1.6;margin:6px 0 0}
+.ygbk-settings label{font-size:15px}
+.ygbk-days{display:flex;flex-wrap:wrap;gap:12px 20px;padding-top:5px}
+.ygbk-days label{white-space:nowrap}
+.ygbk-clear-token{display:block;margin-top:10px}
+.ygbk-settings input[type=checkbox]{accent-color:var(--a-accent)}
+.ygbk-settings-extra{max-width:1100px;background:#fff;border:1px solid var(--a-line);border-radius:6px;padding:24px 28px;margin-top:20px;font-size:15px;line-height:1.7}
+.ygbk-settings-extra h2{font-size:18px;margin:0 0 8px;padding:0}
+.ygbk-settings-extra h2+p{margin-top:0}
+.ygbk-settings-extra form+p{margin-bottom:0}
+.ygbk-settings-extra h2:not(:first-child){margin-top:28px}
+.ygbk-detail{max-width:850px;background:#fff;border:1px solid var(--a-line);border-radius:6px;padding:24px 28px;font-size:16px;line-height:1.7}
+.ygbk-detail dl{display:grid;grid-template-columns:140px minmax(0,1fr);margin:0}
+.ygbk-detail dt,.ygbk-detail dd{padding:12px 0;border-bottom:1px solid var(--a-line);margin:0}
+.ygbk-detail dt{color:var(--a-muted)}
+.ygbk-detail dd{overflow-wrap:anywhere;padding-left:12px}
+.ygbk-detail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ygbk-delete{margin-top:28px;border-top:1px solid var(--a-line);padding-top:18px}
+.ygbk-delete summary{cursor:pointer;color:#a3261d;min-height:28px}
+.ygbk-admin .ygbk-danger{color:#a3261d;border-color:#a3261d}
+.ygbk-admin :focus-visible{outline:3px solid #245d86;outline-offset:2px;box-shadow:none}
+@media(max-width:782px){
+ .ygbk-admin{padding-right:0}
+ .ygbk-filters label{flex:1 1 140px}
+ .ygbk-settings>form,.ygbk-settings-extra,.ygbk-detail{padding:16px}
+ .ygbk-settings .form-table th{display:block;width:auto;padding:12px 0 0}
+ .ygbk-settings .form-table td{display:block;padding:6px 0 10px}
+ .ygbk-detail dl{grid-template-columns:100px minmax(0,1fr)}
+}
+
+/* Restore dropdown indicators overridden by custom select sizing. */
+.ygbk-admin select {
+ appearance:none; -webkit-appearance:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235b4d45' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ background-repeat:no-repeat; background-position:right 12px center;
+ padding-right:32px;
+}
+.ygbk-admin .ygbk-status{min-width:102px}

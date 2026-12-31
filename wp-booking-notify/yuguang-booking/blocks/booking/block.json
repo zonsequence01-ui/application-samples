@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "yuguang-booking/form",
+  "title": "Salon booking form",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "Collect booking requests and notify the salon.",
+  "textdomain": "yuguang-booking",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "editorScript": "ygbk-editor",
+  "style": "ygbk-front"
+}

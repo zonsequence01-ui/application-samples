@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>嶼光髮廊 WordPress 預約與通知外掛</title>
+<meta name="description" content="嶼光髮廊的 WordPress 預約表單、Email 與 LINE 通知外掛。示範作品｜虛構品牌，設計：ZØN。">
+<meta name="author" content="ZØN">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/serif-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top"><div class="wrap bar"><span class="brand">嶼光髮廊</span><span>示範作品｜虛構品牌，設計：ZØN</span></div></header>
+<main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<h1>WordPress 預約表單與店家通知</h1>
+<p>顧客在網站填寫服務項目、日期和聯絡方式。預約存入 WordPress 後，店家會收到 Email 和 LINE 通知。</p>
+<div class="actions"><a class="button" href="yuguang-booking.zip" download>下載外掛 ZIP</a><a class="secondary" href="#installation">查看安裝方式</a></div>
+</div>
+<div class="hero-note">
+<p>此展示以虛構的嶼光髮廊為例。以下截圖取自本機 WordPress，使用的顧客資料也都是虛構的。</p>
+</div>
+</div></section>
+
+<div class="wrap">
+<section class="first" id="booking" aria-labelledby="booking-title">
+<div class="caption"><h2 id="booking-title">前台預約表單</h2><p>可用短代碼 <code>[yuguang_booking]</code> 或區塊加入頁面。已有預約的時段不能重複送出。</p></div>
+<a class="shot" href="booking-form.png"><img src="booking-form.png" width="1440" height="1100" alt="嶼光髮廊前台預約表單，已填入虛構顧客資料" fetchpriority="high"></a>
+</section>
+
+<section id="admin" class="section">
+<div class="caption"><h2>後台預約清單</h2><p>依狀態、服務、日期或顧客資料篩選預約，直接更新處理狀態，並匯出篩選結果為 CSV。</p></div>
+<a class="shot" href="admin-bookings.png"><img src="admin-bookings.png" width="1440" height="995" alt="WordPress 後台預約清單，包含篩選條件與預約狀態" loading="lazy"></a>
+</section>
+
+<section class="section pair">
+<div><div class="caption"><h2>送出成功</h2><p>顧客會看到預約編號，等待店家聯絡確認。</p></div>
+<a class="shot" href="booking-success.png"><img src="booking-success.png" width="1440" height="852" alt="預約送出成功，顯示預約編號與預約時間" loading="lazy"></a></div>
+<div><div class="caption"><h2>Email 通知信</h2><p>通知信列出顧客留下的預約資料，並附上後台預約連結。</p></div>
+<div class="email"><a class="shot" href="notification-email.png"><img src="notification-email.png" width="1000" height="859" alt="寄給店家的 HTML 預約通知信" loading="lazy"></a></div>
+<a class="textlink" href="notification-email.html">開啟通知信範例</a></div>
+</section>
+
+<section class="section settings">
+<div><h2>預約與通知設定</h2>
+<p>管理員可設定服務項目、可預約時段、營業日，以及每小時送出次數上限。</p>
+<p>LINE 通知透過 Messaging API 傳送，需設定 Channel access token 和接收對象 ID。儲存後的權杖不會再顯示於頁面。</p>
+<p>LINE Notify 已於 2025 年停止服務，這個外掛不使用該服務。</p>
+<p>若通知傳送失敗，預約資料仍會保留，可從後台重新傳送。</p>
+</div>
+<div><a class="shot" href="admin-settings.png"><img src="admin-settings.png" width="1440" height="2040" alt="WordPress 後台預約設定，包含營業時間、Email 與 LINE 通知" loading="lazy"></a></div>
+</section>
+
+<section class="section installation" id="installation">
+<h2>安裝方式</h2>
+<div><ol>
+<li>下載 ZIP，在 WordPress 後台的「外掛」上傳並啟用。</li>
+<li>到「預約管理」的「設定」填寫通知資料。</li>
+<li>將預約表單區塊或短代碼加入頁面。</li>
+</ol><p class="requirements">需要 WordPress 6.3 以上及 PHP 7.4 以上。</p></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap bar"><span>示範作品｜虛構品牌</span><span>設計：ZØN</span></div></footer>
+</body></html>

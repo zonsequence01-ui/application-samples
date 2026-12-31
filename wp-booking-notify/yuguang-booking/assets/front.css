@@ -1,0 +1,62 @@
+/* 嶼光髮廊預約表單 */
+.ygbk {
+ --ygbk-bg:#fffdfa; --ygbk-ink:#302823; --ygbk-muted:#66584f;
+ --ygbk-line:#d9cfc4; --ygbk-control:#8d7c70; --ygbk-accent:#763d32;
+ --ygbk-accent-hover:#5c2d25; --ygbk-soft:#f4ebe3; --ygbk-error:#a3261d;
+ box-sizing:border-box; max-width:760px; margin:0; padding:32px;
+ background:var(--ygbk-bg); color:var(--ygbk-ink); border:1px solid var(--ygbk-line);
+ border-radius:8px; font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+ font-size:16px; line-height:1.7; letter-spacing:0; scroll-margin-top:24px;
+}
+.ygbk *, .ygbk *::before,.ygbk *::after{box-sizing:border-box}
+.ygbk h2{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-size:30px;font-weight:700;line-height:1.3;margin:0 0 8px;color:var(--ygbk-ink);letter-spacing:0}
+.ygbk p{margin:0 0 12px}
+.ygbk-heading{margin-bottom:24px}
+.ygbk .ygbk-heading p{color:var(--ygbk-muted);margin:0}
+.ygbk-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 20px}
+.ygbk-field{min-width:0;display:flex;flex-direction:column;gap:6px}
+.ygbk-full{grid-column:1/-1}
+.ygbk fieldset{border:0;padding:0;margin:0;min-width:0}
+.ygbk .ygbk-field>label,.ygbk legend{font-size:16px;font-weight:700;line-height:1.6;color:var(--ygbk-ink);padding:0;margin:0}
+.ygbk legend{margin-bottom:8px;width:100%}
+.ygbk .ygbk-optional{font-size:14px;font-weight:400;color:var(--ygbk-muted);margin-left:6px}
+.ygbk input[type=text],.ygbk input[type=tel],.ygbk input[type=date],.ygbk select,.ygbk textarea{
+ display:block;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid var(--ygbk-control);
+ border-radius:4px;background:#fff;color:var(--ygbk-ink);font:inherit;line-height:1.5;box-shadow:none
+}
+.ygbk textarea{resize:vertical;min-height:88px}
+.ygbk input::placeholder{color:#75665d;opacity:1}
+.ygbk-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.ygbk .ygbk-choice{position:relative;display:block;margin:0;cursor:pointer}
+.ygbk-choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.ygbk-choice span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 10px;border:1px solid var(--ygbk-control);border-radius:4px;text-align:center;background:#fff;line-height:1.4;overflow-wrap:anywhere}
+.ygbk-choice input:checked+span{background:var(--ygbk-accent);border-color:var(--ygbk-accent);color:#fff;font-weight:700}
+.ygbk :focus-visible{outline:3px solid #245d86;outline-offset:3px}
+.ygbk-choice input:focus-visible+span{outline:3px solid #245d86;outline-offset:3px}
+.ygbk [aria-invalid=true]{border-color:var(--ygbk-error)}
+.ygbk-trap{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
+.ygbk .ygbk-consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0 18px;font-size:15px;line-height:1.7;cursor:pointer}
+.ygbk-consent input{width:20px;height:20px;margin:3px 0 0;flex:0 0 20px;accent-color:var(--ygbk-accent)}
+.ygbk .ygbk-submit{display:block;width:100%;min-height:50px;padding:12px 20px;border:0;border-radius:4px;background:var(--ygbk-accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.ygbk .ygbk-credit{border-top:1px solid var(--ygbk-line);padding-top:16px;margin:24px 0 0;font-size:14px;color:var(--ygbk-muted)}
+.ygbk-errors{background:#fff1ee;border:1px solid #c8756b;padding:14px 18px;border-radius:4px;margin-bottom:20px;color:var(--ygbk-error)}
+.ygbk-errors ul{margin:6px 0 0;padding-left:22px}
+.ygbk .ygbk-errors a{color:var(--ygbk-error);text-decoration:underline}
+.ygbk-field-error{color:var(--ygbk-error);font-size:14px}
+.ygbk-check{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#e5efe7;color:#245c38;margin-bottom:20px}
+.ygbk-summary{margin:28px 0;border-top:1px solid var(--ygbk-line)}
+.ygbk-summary div{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--ygbk-line)}
+.ygbk-summary dt{color:var(--ygbk-muted)}
+.ygbk-summary dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ygbk a.ygbk-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ygbk-accent);text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){
+ .ygbk .ygbk-submit:hover{background:var(--ygbk-accent-hover)}
+ .ygbk-choice input:not(:checked):hover+span{background:var(--ygbk-soft)}
+}
+@media(max-width:600px){
+ .ygbk{padding:22px 18px}
+ .ygbk h2{font-size:26px}
+ .ygbk-fields{grid-template-columns:minmax(0,1fr)}
+ .ygbk-services{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ygbk-summary div{grid-template-columns:100px minmax(0,1fr);gap:8px}
+}
